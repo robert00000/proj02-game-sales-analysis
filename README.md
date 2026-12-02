@@ -152,3 +152,21 @@ _Whether and how you will use AI tools: the specific tool, its use, and your dat
 
 
 If I use any AI it would be to find sources or websites that may have the data I need. I won't use AI to scrape or write code otherwise.
+
+
+
+
+
+## Wrangling issues with looking for data.
+
+Mobygames has a 9.99 subscription for hobbyists and will provide an api key.
+
+
+
+API website for Gamalytic
+
+Most of the other options are non viable except for those connected to steam.
+
+
+
+https://api.gamalytic.com/reference/

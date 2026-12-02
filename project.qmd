@@ -1,0 +1,40 @@
+---
+title: "Game sales analysis"
+format: html
+---
+
+We import the libraries we need.
+
+```{r}
+library(httr2)
+library(tidyverse)
+library(rvest)
+library(jsonlite)
+```
+
+We import the data we need and save it to a file.
+
+```{r}
+data <- "https://api.gamalytic.com/steam-games/list?limit=100&release_status=released"
+```
+
+Location for where the data is found.
+
+```{r}
+local <- "data/list.json"
+file_steam <- read_json(local, simplifyVector = TRUE)
+df <- as.data.frame(file_steam)
+```
+
+Need to split some variables into multiple variables.
+
+Publisher is predictor review score is outcome
+
+Get an idea of a model going for this data set.
+```{r}
+df |>
+  select(result.id, result.name)
+```
+
+
+
