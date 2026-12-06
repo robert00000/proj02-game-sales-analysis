@@ -15,7 +15,7 @@ library(jsonlite)
 We import the data we need and save it to a file.
 
 ```{r}
-data <- "https://api.gamalytic.com/steam-games/list?limit=100&release_status=released"
+# data <- "https://api.gamalytic.com/steam-games/list?limit=100&release_status=released"
 ```
 
 Location for where the data is found.
@@ -34,6 +34,11 @@ Get an idea of a model going for this data set.
 ```{r}
 df |>
   select(result.id, result.name)
+```
+```{r}
+df |>
+  ggplot(aes(x = result.copiesSold)) +
+  geom_histogram()
 ```
 
 
