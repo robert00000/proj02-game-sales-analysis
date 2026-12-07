@@ -3,6 +3,8 @@ title: "Game sales analysis"
 format: html
 ---
 
+Plots and tables to showcase how the different genres and how well they sell on steam.
+
 We import the libraries we need.
 
 ```{r}
@@ -33,12 +35,14 @@ Publisher is predictor review score is outcome
 Get an idea of a model going for this data set.
 ```{r}
 df |>
-  select(result.id, result.name)
+  select(result.id, result.name, result.copiesSold)
 ```
+General Box plot for games review scores and if they are AA or AAA developers.
+
 ```{r}
 df |>
-  ggplot(aes(x = result.copiesSold)) +
-  geom_histogram()
+  ggplot(aes(x = result.reviewScore, fill = result.publisherClass)) +
+  geom_boxplot()
 ```
 
 
