@@ -37,12 +37,31 @@ Get an idea of a model going for this data set.
 df |>
   select(result.id, result.name, result.copiesSold)
 ```
+## Review scores AAA VS AA Publishers
+
+Techniques used:
+
+Used geom_boxplot as it seemed best to show the distribution of review scores from the list.
+
+facet_wrap to differentiate the plots for the publisher classes.
+
+Description:
+
 General Box plot for games review scores and if they are AA or AAA developers.
+
+A noticeable difference is that the average review scores for AA games are higher on steam than they are for AAA publishers. This is perhaps due to quality which you would think is counter to how much money is pushed into AAA games. This could also be due to the genre of the games that AAA publishers and developers publish and push out being less popular on steam.
 
 ```{r}
 df |>
-  ggplot(aes(x = result.reviewScore, fill = result.publisherClass)) +
-  geom_boxplot()
+  ggplot(aes(y = result.reviewScore, fill = result.publisherClass)) +
+  geom_boxplot() +
+  facet_wrap(~ result.publisherClass) +
+  labs(
+    title = "Review score plot",
+    subtitle = "Plot showing the median review scores between two publisher classes.",
+    y = "Review Score" ,
+    x = "Median"
+  )
 ```
 
 
