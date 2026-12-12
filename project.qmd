@@ -33,9 +33,15 @@ Need to split some variables into multiple variables.
 Publisher is predictor review score is outcome
 
 Get an idea of a model going for this data set.
+
+Creating modifications to the dataset we can had a new variable by applying the log function on the sales figures.
 ```{r}
 df |>
   select(result.id, result.name, result.copiesSold)
+
+
+log_df <- df |>
+  mutate(log_sales = log(result.copiesSold))
 ```
 ## Review scores AAA VS AA Publishers
 
@@ -64,5 +70,35 @@ df |>
   )
 ```
 
+### Showing Genres
 
+```{r}
+action_df <- filter(df, result.genres %in% c("Action"))
+# free_df <- filter(df, result.genres %in% c("Action", "Free To Play"))
+
+action_df |>
+  select(result.publisherClass,result.price, result.earlyAccess)
+```
+# Density plot for games that are in early access and those who aren't
+
+A simple representation of a density plot. A flaw I have noticed with this plot is that we don't have a good representation of the distribution in sales figures for games that are in Early access or not in Early access.
+
+# Log density plot
+
+Applying a Log function on the sales figures we get a more even variation of our density plot which helps us interpret the results.
+
+```{r}
+df |>
+  ggplot(aes(x = result.copiesSold, fill = result.earlyAccess)) +
+  geom_density()
+
+log_df |>
+  ggplot(aes(x = log_sales, fill = result.earlyAccess)) +
+  geom_density()
+```
+
+
+```{r}
+
+```
 
