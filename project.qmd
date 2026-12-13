@@ -88,6 +88,9 @@ A simple representation of a density plot. A flaw I have noticed with this plot 
 Applying a Log function on the sales figures we get a more even variation of our density plot which helps us interpret the results.
 
 ```{r}
+#| label: Price plots copies sold.
+#| layout-ncol: 2
+
 df |>
   ggplot(aes(x = result.copiesSold, fill = result.earlyAccess)) +
   geom_density()
