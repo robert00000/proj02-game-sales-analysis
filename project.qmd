@@ -12,6 +12,7 @@ library(httr2)
 library(tidyverse)
 library(rvest)
 library(jsonlite)
+library(scales)
 ```
 
 We import the data we need and save it to a file.
@@ -55,9 +56,12 @@ Description:
 
 General Box plot for games review scores and if they are AA or AAA developers.
 
-A noticeable difference is that the average review scores for AA games are higher on steam than they are for AAA publishers. This is perhaps due to quality which you would think is counter to how much money is pushed into AAA games. This could also be due to the genre of the games that AAA publishers and developers publish and push out being less popular on steam.
+A noticeable difference is that the average review scores for AA games are higher on steam than they are for AAA publishers. This is perhaps due to quality of the product which you would think is counter to how much money is pushed into AAA games. This could also be due to the genre of the games that AAA publishers and developers publish and push out being less popular on steam.
+
+To figure out why that is let us look at the density of the sales figures.
 
 ```{r}
+#| label: Review Scores.
 df |>
   ggplot(aes(y = result.reviewScore, fill = result.publisherClass)) +
   geom_boxplot() +
@@ -79,27 +83,41 @@ action_df <- filter(df, result.genres %in% c("Action"))
 action_df |>
   select(result.publisherClass,result.price, result.earlyAccess)
 ```
-# Density plot for games that are in early access and those who aren't
+# Density plot to prove that publisher class is a predictor.
 
-A simple representation of a density plot. A flaw I have noticed with this plot is that we don't have a good representation of the distribution in sales figures for games that are in Early access or not in Early access.
+A simple representation of a density plot. A flaw I have noticed with this plot is that we don't have a good representation of the distribution in sales figures for games that are AA or AAA publishers. To fix that let us apply the log function to the graph.
 
-# Log density plot
+### Log density plot
 
 Applying a Log function on the sales figures we get a more even variation of our density plot which helps us interpret the results.
 
+It would appear that for this the sales definitely go to the AAA publisher class as there doesn't seem to be any AA games that sell in the 10s of millions.
+Let us filter for a sales figure that is much more smaller.
+
+### small df graph
+
+Here is a graph looking at less than 10,000,000 copies being sold. This plot tells us that there is definitely a correlation in sales based on the publisher class making it a good predictor variable on how well a game may sell. However one thing to note is that the fast majority of AAA games still perform about the same as a AA game meaning that there have been plenty that sold less than 10,000,000 
+
 ```{r}
 #| label: Price plots copies sold.
-#| layout-ncol: 2
+#| layout-ncol: 3
 
 df |>
-  ggplot(aes(x = result.copiesSold, fill = result.earlyAccess)) +
-  geom_density()
+  ggplot(aes(x = result.copiesSold, fill = result.publisherClass)) +
+  geom_density(adjust = 1, alpha = 0.5) +
+  scale_x_continuous(labels = label_comma())
 
 log_df |>
-  ggplot(aes(x = log_sales, fill = result.earlyAccess)) +
-  geom_density()
+  ggplot(aes(x = log_sales, fill = result.publisherClass)) +
+  geom_density(adjust = 1, alpha = 0.5) +
+  scale_x_continuous(labels = label_comma())
+small_df <- df |>
+  filter(result.copiesSold < 100000000)
+small_df |>
+  ggplot(aes(x = result.copiesSold, fill = result.publisherClass)) +
+  geom_density(adjust = 1, alpha = 0.5) +
+  scale_x_continuous(labels = label_comma())
 ```
-
 
 ```{r}
 
