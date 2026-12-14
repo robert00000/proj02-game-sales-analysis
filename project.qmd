@@ -66,6 +66,7 @@ df |>
   ggplot(aes(y = result.reviewScore, fill = result.publisherClass)) +
   geom_boxplot() +
   facet_wrap(~ result.publisherClass) +
+  scale_x_continuous(labels = label_percent())
   labs(
     title = "Review score plot",
     subtitle = "Plot showing the median review scores between two publisher classes.",
