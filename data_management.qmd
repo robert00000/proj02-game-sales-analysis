@@ -1,0 +1,31 @@
+---
+title: "Data wrangling"
+format: 
+  pdf: default
+  html: default
+---
+
+Plots and tables to showcase how the different genres and how well they sell on steam.
+
+We import the libraries we need.
+
+```{r}
+library(httr2); library(tidyverse); library(rvest); library(jsonlite); 
+library(ggplot2); library(janitor); library(generics)
+library(scales); library(gtsummary); library(ggpubr)
+```
+
+We import the data we need and save it to a file.
+
+```{r}
+# data <- "https://api.gamalytic.com/steam-games/list?limit=100&release_status=released"
+```
+
+Location for where the data is found.
+
+```{r}
+local <- "data/list.json"
+file_steam <- read_json(local, simplifyVector = TRUE)
+df <- as.data.frame(file_steam)
+```
+
