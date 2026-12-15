@@ -1,6 +1,8 @@
 ---
 title: "Game sales analysis"
-format: html
+format: 
+  pdf: default
+  html: default
 ---
 
 Plots and tables to showcase how the different genres and how well they sell on steam.
@@ -8,11 +10,9 @@ Plots and tables to showcase how the different genres and how well they sell on 
 We import the libraries we need.
 
 ```{r}
-library(httr2)
-library(tidyverse)
-library(rvest)
-library(jsonlite)
-library(scales)
+library(httr2); library(tidyverse); library(rvest); library(jsonlite); 
+library(ggplot2); library(janitor); library(generics)
+library(scales); library(gtsummary); library(ggpubr)
 ```
 
 We import the data we need and save it to a file.
@@ -62,10 +62,12 @@ To figure out why that is let us look at the density of the sales figures.
 
 ```{r}
 #| label: Review Scores.
+#| fig-align: center
+
 df |>
   ggplot(aes(y = result.reviewScore, fill = result.publisherClass)) +
   geom_boxplot() +
-  facet_wrap(~ result.publisherClass) +
+  facet_wrap(~ result.publisherClass, strip.position = "bottom",  scales = "free") +
   scale_x_continuous(labels = label_percent())
   labs(
     title = "Review score plot",
@@ -73,6 +75,33 @@ df |>
     y = "Review Score" ,
     x = "Median"
   )
+  
+  
+# Total overall scores.
+scores <- df |>
+  mutate(mean_score = mean(result.reviewScore),
+         median_score = median(result.reviewScore),
+         max_score = max(result.reviewScore),
+         min_score = min(result.reviewScore)
+         )
+
+aa_scores <- df |>
+  filter(result.publisherClass == "AA") |>
+  mutate(mean_score = mean(result.reviewScore),
+         median_score = median(result.reviewScore),
+         max_score = max(result.reviewScore),
+         min_score = min(result.reviewScore)
+         )
+  
+aaa_scores <- df |>
+  filter(result.publisherClass == "AAA") |>
+  mutate(mean_score = mean(result.reviewScore),
+         median_score = median(result.reviewScore),
+         max_score = max(result.reviewScore),
+         min_score = min(result.reviewScore)
+         )
+
+# lets find the median scores.
 ```
 
 ### Showing Genres
@@ -111,7 +140,7 @@ df |>
 log_df |>
   ggplot(aes(x = log_sales, fill = result.publisherClass)) +
   geom_density(adjust = 1, alpha = 0.5) +
-  scale_x_continuous(labels = label_comma())
+  scale_x_continuous(labels = label_comma()) 
 small_df <- df |>
   filter(result.copiesSold < 100000000)
 small_df |>
@@ -119,8 +148,45 @@ small_df |>
   geom_density(adjust = 1, alpha = 0.5) +
   scale_x_continuous(labels = label_comma())
 ```
+# Residual graph:
+
+Graphing out residuals to visualize what the residuals for sales and copies sold.
+
+I wanted to utilize residuals for one of my graphs but I didn't have enough time to finish it so here is a prototype of it.
+
+To try to make sense of what I am trying to do here I am trying to see if there are any outliers in the review score and sales. I.E a game that has low review scores and high sales. Right now I don't think I quite have that but this is a start to that.
 
 ```{r}
 
+result <-
+  lm(result.copiesSold ~ result.reviewScore, data = df)
+
+df_aug <- augment(result)
+
+df_aug |>
+  ggplot(aes(x =.fitted, y = .resid)) +
+  geom_point(alpha = 0.5) + geom_smooth(col = "red") +
+  geom_smooth(method = "lm") +
+  scale_x_continuous(labels = label_comma()) +
+  labs(title = "Residuals(copies sold vs review score)", 
+       subtitle = "This graph shows us the review score against copies sold.",
+       x = "Copies sold", y = "Residuals")
+```
+
+
+
+# AA vs AAA sales.
+
+This table summary shows the percentage of how many copies were sold. 
+
+```{r}
+# sapply(df, class)
+
+# test_df <- df |>
+  
+
+df |>
+  select(result.copiesSold, result.publisherClass) |>
+  tbl_summary()
 ```
 
