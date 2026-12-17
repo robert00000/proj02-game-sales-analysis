@@ -3,6 +3,9 @@ title: "Game sales analysis"
 format: 
   pdf: default
   html: default
+execute:
+  warning: false
+  message: false
 ---
 
 Plots and tables to showcase how the different genres and how well they sell on steam.
@@ -13,12 +16,15 @@ We import the libraries we need.
 library(httr2); library(tidyverse); library(rvest); library(jsonlite); 
 library(ggplot2); library(janitor); library(generics)
 library(scales); library(gtsummary); library(ggpubr)
+library(data.table)
+library(tidymodels)
 ```
 
 We import the data we need and save it to a file.
 
 ```{r}
-# data <- "https://api.gamalytic.com/steam-games/list?limit=100&release_status=released"
+#| eval: false
+data <- "https://api.gamalytic.com/steam-games/list?limit=100&release_status=released"
 ```
 
 Location for where the data is found.
@@ -38,7 +44,8 @@ Get an idea of a model going for this data set.
 Creating modifications to the dataset we can had a new variable by applying the log function on the sales figures.
 ```{r}
 df |>
-  select(result.id, result.name, result.copiesSold)
+  select(result.id, result.name, result.copiesSold) |>
+  slice(1:10)
 
 
 log_df <- df |>
@@ -58,7 +65,7 @@ General Box plot for games review scores and if they are AA or AAA developers.
 
 A noticeable difference is that the average review scores for AA games are higher on steam than they are for AAA publishers. This is perhaps due to quality of the product which you would think is counter to how much money is pushed into AAA games. This could also be due to the genre of the games that AAA publishers and developers publish and push out being less popular on steam.
 
-To figure out why that is let us look at the density of the sales figures.
+To figure out why that is let us look at the density of the sales figures in the next set of graphs.
 
 ```{r}
 #| label: Review Scores.
@@ -135,7 +142,8 @@ Here is a graph looking at less than 10,000,000 copies being sold. This plot tel
 df |>
   ggplot(aes(x = result.copiesSold, fill = result.publisherClass)) +
   geom_density(adjust = 1, alpha = 0.5) +
-  scale_x_continuous(labels = label_comma())
+  scale_x_continuous(labels = label_comma()) +
+  labs(title = "Density plot of sales figures.", subtitle = "Unfiltered" , x = "Copies sold", y = "Density")
 
 log_df |>
   ggplot(aes(x = log_sales, fill = result.publisherClass)) +
@@ -146,15 +154,50 @@ small_df <- df |>
 small_df |>
   ggplot(aes(x = result.copiesSold, fill = result.publisherClass)) +
   geom_density(adjust = 1, alpha = 0.5) +
-  scale_x_continuous(labels = label_comma())
+  scale_x_continuous(labels = label_comma()) +
+  labs(title = "Density plot of sales figures.", subtitle = "copies sold < 100,000,000" , x = "Copies sold", y = "Density")
 ```
-# Residual graph:
+# Bootstrapping the dataset and creating a residual graph.
+
+Reason to bootstrap is that I don't have a lot of samples or the samples that I want so therefore I want to see how well the model performs.
+
+To use specify we need to have tidymodels loaded.
+
+Overall I tried to implement some bootstrapping to test the models on but I ended up having it be incomplete.
+```{r}
+#| eval: false
+set.seed(1000)
+
+observed_fit <- df |>
+  specify(result.copiesSold ~ result.reviewScore) |>
+  fit()
+boot_data <- df |>
+  specify(result.copiesSold ~ result.reviewScore) |>
+  generate(reps = 1000, type = "bootstrap") |>
+  fit()
+
+sales_ci <- get_confidence_interval(
+  boot_data,
+  point_estimate = observed_fit,
+  level = 0.95,
+  type = "percentile"
+)
+```
+
+```{r}
+#| eval: false
+boot_data |>
+  ggplot(aes(x = ))
+```
+
+
+## Residual graph:
 
 Graphing out residuals to visualize what the residuals for sales and copies sold.
 
 I wanted to utilize residuals for one of my graphs but I didn't have enough time to finish it so here is a prototype of it.
 
-To try to make sense of what I am trying to do here I am trying to see if there are any outliers in the review score and sales. I.E a game that has low review scores and high sales. Right now I don't think I quite have that but this is a start to that.
+To try to make sense of what I am trying to do here I am trying to see if there are any outliers in the review score and sales. I.E a game that has low review scores and high sales. Right now I don't think I quite have that but this is a start.
 
 ```{r}
 
