@@ -122,10 +122,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Who has the problem, what decision or need it involves, why it matters, and what you expect to find.</p>
-<p>The general probelm I want to solve in this report is that I have found that video Games have become increasingly unoptimized or some aren’t selling all that well due to region or the platform. For a company to design a video game and find an audience they need to know what platforms are available and genres that are popular in different platforms and regions.</p>
-<p>I found that in my experience I have played or tried to play games that requires “cutting edge” technology only for them to be barely capable of playing these games at least on PC. Usually consoles are optimized for the game however that isn’t always going to be the case especially if the game is only released on PC.</p>
-<p>Data source is Gamalytic with steam as its back end for api.</p>
-<p>One singular row represents a game with its steam id, copies sold, genre and copies sold</p>
+<p>The general problem I want to solve in this report is that I have found that Video Games have become increasingly unoptimized or some aren’t selling all that well due to region or the platform. For a company to design a video game and find an audience they need to know what platforms are available and genres that are popular in different platforms and geographical regions. Otherwise they may sell a game that has no audience or is not tested well enough to keep on being maintained.</p>
+<p>I found that in my experience I have played or tried to play games that requires “cutting edge” technology only for them to be barely capable of playing these games at least on PC. Usually consoles are optimized for the game however that isn’t always going to be the case especially if the game is only released on PC. Generally I have also found that a few game series that I have been interested in end up being made to “appeal” to a broader audience and while looking for a larger audience isn’t exactly bad per se, it can lead to it alienating or having no audience at all as everyone is disappointed with the game.</p>
+<p>Mostly though I will be focusing on the different publisher types and their sales / popularity on the Steam platform. Individual reviews can be looked at to determine if there are optimization or other issues with the game. While there is a genres variable I haven’t found an effective way to comb through it.</p>
+<p>Data source is Gamalytic with Steam as its back end for api.</p>
+<p>One singular row represents a game with its Steam id, genre and copies sold</p>
 <section id="imported-libraries" class="level3">
 <h3 class="anchored" data-anchor-id="imported-libraries">Imported Libraries</h3>
 <div class="cell">
@@ -139,15 +140,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="we-import-the-data-we-need-and-save-it-to-a-file." class="level3">
 <h3 class="anchored" data-anchor-id="we-import-the-data-we-need-and-save-it-to-a-file.">We import the data we need and save it to a file.</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="st">"https://api.gamalytic.com/steam-games/list?limit=100&amp;release_status=released"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="st">"https://api.gamalytic.com/Steam-games/list?limit=100&amp;release_status=released"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="data-wrangling" class="level3">
 <h3 class="anchored" data-anchor-id="data-wrangling">Data wrangling</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>local <span class="ot">&lt;-</span> <span class="st">"data/list.json"</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>file_steam <span class="ot">&lt;-</span> <span class="fu">read_json</span>(local, <span class="at">simplifyVector =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(file_steam)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>file_Steam <span class="ot">&lt;-</span> <span class="fu">read_json</span>(local, <span class="at">simplifyVector =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(file_Steam)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="modifying-the-dataset" class="level3">
@@ -225,7 +226,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>facet_wrap to differentiate the plots for the publisher classes.</p>
 <p>Description:</p>
 <p>General Box plot for games review scores and if they are AA or AAA developers.</p>
-<p>A noticeable difference is that the average review scores for AA games are higher on steam than they are for AAA publishers at around 2.9020597 of a difference in mean score. This is perhaps due to quality of the product which you would think is counter to how much money is pushed into AAA games. This could also be due to the genre of the games that AAA publishers and developers publish and push out being less popular on steam.</p>
+<p>A noticeable difference is that the average review scores for AA games are higher on Steam than they are for AAA publishers at around 2.9020597 of a difference in mean score. This is perhaps due to quality of the product which you would think is counter to how much money is pushed into AAA games. This could also be due to the genre of the games that AAA publishers and developers publish and push out being less popular on Steam.</p>
 <p>The lowest score for the two categories are: AA games 32 vs 50 AAA games.</p>
 <p>These values could vary depending upon the data set and the ratio of AA to AAA games listed our current data set.</p>
 <p>To be brief our ratio for AA to AAA games on our current data set has 39 AA games vs 61 AAA games For a total of 100</p>
@@ -288,15 +289,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="density-plot-to-prove-that-publisher-class-is-a-predictor-for-sales-figures." class="level1">
 <h1>Density plot to prove that publisher class is a predictor for sales figures.</h1>
 <p>A simple representation of a density plot. A flaw I have noticed with this plot is that we don’t have a good representation of the distribution in sales figures for games that are AA or AAA publishers. To fix that let us apply the log function to the graph.</p>
-<p>The Top game on steam is called Counter-Strike 2 and it’s genres are c(“Action”, “Free To Play”) and its publisher class is AAA.</p>
-<p>On this data set here since it is Counter Strike 2 which is a free to play game and is one of steams flagship games. Perhaps looking at what makes it work so well with players can help when modeling a multiplayer team shooter or a competitive online shooter game.</p>
+<p>The Top game on Steam is called Counter-Strike 2 and it’s genres are c(“Action”, “Free To Play”) and its publisher class is AAA.</p>
+<p>On this data set here since it is Counter Strike 2 which is a free to play game and is one of Steams flagship games. Perhaps looking at what makes it work so well with players can help when modeling a multiplayer team shooter or a competitive online shooter game.</p>
 <section id="log-density-plot" class="level3">
 <h3 class="anchored" data-anchor-id="log-density-plot">Log density plot</h3>
 <p>Applying a Log function on the sales figures we get a more even variation of our density plot which helps us interpret the results.</p>
 <p>It would appear that for this the sales definitely go to the AAA publisher class as there doesn’t seem to be any AA games that sell in the 10s of millions. This graph gives us a distribution clear view of the AAA class having a superior sales fig compared to the AA class. Let us filter for a sales figure that is much more smaller.</p>
 </section>
 <section id="small-df-graph" class="level3">
-<h3 class="anchored" data-anchor-id="small-df-graph">small df graph</h3>
+<h3 class="anchored" data-anchor-id="small-df-graph">Small df graph</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>small_df <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(result.copiesSold <span class="sc">&lt;</span> <span class="dv">100000000</span>)</span>
@@ -363,6 +364,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>boot_data <span class="sc">|&gt;</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section id="aa-vs-aaa-sales." class="level1">
+<h1>AA vs AAA sales.</h1>
+<p>This table summary shows the percentage of how many copies were sold. I tried to get it to display under this header but it behaves strangely and will go to wherever the nearest graph code chunk is.</p>
+<p>It gives us the sample size, the highest copies sold of the categories AA vs AAA publishers and how many AA and AAA publishers there are.</p>
 <section id="residual-graph" class="level2">
 <h2 class="anchored" data-anchor-id="residual-graph">Residual graph:</h2>
 <p>Graphing out residuals to visualize what the residuals for sales and copies sold.</p>
@@ -391,38 +397,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-</section>
-</section>
-<section id="aa-vs-aaa-sales." class="level1">
-<h1>AA vs AAA sales.</h1>
-<p>This table summary shows the percentage of how many copies were sold.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># sapply(df, class)</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># test_df &lt;- df |&gt;</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  </span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>summary_table <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span></span>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(result.copiesSold, result.publisherClass) <span class="sc">|&gt;</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tbl_summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tbl_summary</span>()</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>summary_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="iokpmvhgmo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#iokpmvhgmo table {
+<div id="vkvmdonrsi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vkvmdonrsi table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#iokpmvhgmo thead, #iokpmvhgmo tbody, #iokpmvhgmo tfoot, #iokpmvhgmo tr, #iokpmvhgmo td, #iokpmvhgmo th {
+#vkvmdonrsi thead, #vkvmdonrsi tbody, #vkvmdonrsi tfoot, #vkvmdonrsi tr, #vkvmdonrsi td, #vkvmdonrsi th {
   border-style: none;
 }
 
-#iokpmvhgmo p {
+#vkvmdonrsi p {
   margin: 0;
   padding: 0;
 }
 
-#iokpmvhgmo .gt_table {
+#vkvmdonrsi .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -448,12 +450,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_caption {
+#vkvmdonrsi .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#iokpmvhgmo .gt_title {
+#vkvmdonrsi .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -465,7 +467,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#iokpmvhgmo .gt_subtitle {
+#vkvmdonrsi .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -477,7 +479,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#iokpmvhgmo .gt_heading {
+#vkvmdonrsi .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -489,13 +491,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_bottom_border {
+#vkvmdonrsi .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_col_headings {
+#vkvmdonrsi .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -510,7 +512,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_col_heading {
+#vkvmdonrsi .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -530,7 +532,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#iokpmvhgmo .gt_column_spanner_outer {
+#vkvmdonrsi .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -542,15 +544,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#iokpmvhgmo .gt_column_spanner_outer:first-child {
+#vkvmdonrsi .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#iokpmvhgmo .gt_column_spanner_outer:last-child {
+#vkvmdonrsi .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#iokpmvhgmo .gt_column_spanner {
+#vkvmdonrsi .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -562,11 +564,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#iokpmvhgmo .gt_spanner_row {
+#vkvmdonrsi .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#iokpmvhgmo .gt_group_heading {
+#vkvmdonrsi .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -592,7 +594,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#iokpmvhgmo .gt_empty_group_heading {
+#vkvmdonrsi .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -607,15 +609,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#iokpmvhgmo .gt_from_md > :first-child {
+#vkvmdonrsi .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#iokpmvhgmo .gt_from_md > :last-child {
+#vkvmdonrsi .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#iokpmvhgmo .gt_row {
+#vkvmdonrsi .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -634,7 +636,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#iokpmvhgmo .gt_stub {
+#vkvmdonrsi .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -647,7 +649,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iokpmvhgmo .gt_stub_row_group {
+#vkvmdonrsi .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -661,15 +663,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#iokpmvhgmo .gt_row_group_first td {
+#vkvmdonrsi .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#iokpmvhgmo .gt_row_group_first th {
+#vkvmdonrsi .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#iokpmvhgmo .gt_summary_row {
+#vkvmdonrsi .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -679,16 +681,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iokpmvhgmo .gt_first_summary_row {
+#vkvmdonrsi .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_first_summary_row.thick {
+#vkvmdonrsi .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#iokpmvhgmo .gt_last_summary_row {
+#vkvmdonrsi .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -698,7 +700,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_grand_summary_row {
+#vkvmdonrsi .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -708,7 +710,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iokpmvhgmo .gt_first_grand_summary_row {
+#vkvmdonrsi .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -718,7 +720,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_last_grand_summary_row_top {
+#vkvmdonrsi .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -728,11 +730,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_striped {
+#vkvmdonrsi .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#iokpmvhgmo .gt_table_body {
+#vkvmdonrsi .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -741,7 +743,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_footnotes {
+#vkvmdonrsi .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -755,7 +757,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_footnote {
+#vkvmdonrsi .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -764,7 +766,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iokpmvhgmo .gt_sourcenotes {
+#vkvmdonrsi .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -778,7 +780,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iokpmvhgmo .gt_sourcenote {
+#vkvmdonrsi .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -786,72 +788,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iokpmvhgmo .gt_left {
+#vkvmdonrsi .gt_left {
   text-align: left;
 }
 
-#iokpmvhgmo .gt_center {
+#vkvmdonrsi .gt_center {
   text-align: center;
 }
 
-#iokpmvhgmo .gt_right {
+#vkvmdonrsi .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#iokpmvhgmo .gt_font_normal {
+#vkvmdonrsi .gt_font_normal {
   font-weight: normal;
 }
 
-#iokpmvhgmo .gt_font_bold {
+#vkvmdonrsi .gt_font_bold {
   font-weight: bold;
 }
 
-#iokpmvhgmo .gt_font_italic {
+#vkvmdonrsi .gt_font_italic {
   font-style: italic;
 }
 
-#iokpmvhgmo .gt_super {
+#vkvmdonrsi .gt_super {
   font-size: 65%;
 }
 
-#iokpmvhgmo .gt_footnote_marks {
+#vkvmdonrsi .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#iokpmvhgmo .gt_asterisk {
+#vkvmdonrsi .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#iokpmvhgmo .gt_indent_1 {
+#vkvmdonrsi .gt_indent_1 {
   text-indent: 5px;
 }
 
-#iokpmvhgmo .gt_indent_2 {
+#vkvmdonrsi .gt_indent_2 {
   text-indent: 10px;
 }
 
-#iokpmvhgmo .gt_indent_3 {
+#vkvmdonrsi .gt_indent_3 {
   text-indent: 15px;
 }
 
-#iokpmvhgmo .gt_indent_4 {
+#vkvmdonrsi .gt_indent_4 {
   text-indent: 20px;
 }
 
-#iokpmvhgmo .gt_indent_5 {
+#vkvmdonrsi .gt_indent_5 {
   text-indent: 25px;
 }
 
-#iokpmvhgmo .katex-display {
+#vkvmdonrsi .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#iokpmvhgmo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#vkvmdonrsi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -897,31 +899,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
+</section>
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
 <p>What I have found so far from this data set was limited in scope but gave a good idea of what the PC platform market looks like. If I were to combine my findings with the different platforms for Consoles I could perhaps get a more complete picture of the results but due to the nature of game companies it is next to impossible unless if the larger companies publish the sales of their games. Most often they want to obfuscate this so that their performance is unknown to investors and consumers. Therefore the next best thing would be to look at a variety of review scores from different websites and put that into a data set.</p>
-<p>Steam is a useful platform to look at as it gives you a general consensus towards what kind of game players in that community gravitate towards. At least on the PC marketplace as a target audience. I find that steam can be useful compared to something like meta critic as you can sift through reviews and see the feedback that players will give a game regardless of who the publisher. For better or for worse publishers may not like it but steam is sort of a public square for gamers to give feedback. While there is such a thing as review bombing every platform that has a review system will have some amount of review bombing.</p>
-<p>Otherwise I learned a lot about how to choose your topics and the challenges that come with it. In general I learned that next time if I do something like this I may want to choose a set of different topics and look into each one to find the least proprietary and costly choice as otherwise I may not have a good enough data set to work with. I think I was lucky with steam but still it is just a fragment in the gaming pie.</p>
+<p>Steam is a useful platform to look at as it gives you a general consensus towards what kind of game players in that community gravitate towards. At least on the PC marketplace as a target audience. I find that Steam can be useful compared to something like meta critic as you can sift through reviews and see the feedback that players will give a game regardless of who the publisher. For better or for worse publishers may not like it but Steam is sort of a public square for gamers to give feedback. While there is such a thing as review bombing every platform that has a review system will have some amount of review bombing.</p>
+<p>Otherwise I learned a lot about how to choose your topics and the challenges that come with it. In general I learned that next time if I do something like this I may want to choose a set of different topics and look into each one to find the least proprietary and costly choice as otherwise I may not have a good enough data set to work with. I think I was lucky with Steam but still it is just a fragment in the gaming pie.</p>
 </section>
 <section id="recommendations" class="level1">
 <h1>Recommendations</h1>
 <p>From this data set it looks to be that publisher class does have a correlation in sales even if those games are free to play. This is due to marketing and the technical quality of the game as well as the general consensus from the audience.</p>
 <p>A lot of successful games on this list had an early access like CS2 and Apex Legends. This is perhaps due to there being early beta access for players to play the games and give feedback instead of the game just being released as is. Essentially the companies that made them had focus testing and focus groups i.e the people interested in playing the type of game they pivoted to the market of potential gamers.</p>
 <p>However while not from the data set one thing that I have noticed about the state of the games industry is that trend chasing leads to over saturation and so looking at the genres of the most popular game and copying them won’t make a instant success as there would be too much competition. You would have to provide something that not only makes your game different but alone that won’t be enough in an over saturated market. I.E games like “High Guard”. A hero shooter with a large arena that is 3v3 ended up being shutdown after a month because it lacked beta testing from players during development to give it feedback.</p>
-<p>Focus testing, publishers and studio culture also play an important role in the development of a game. Otherwise you may end up with a game like Concord A 40 dollar hero shooter developed by industry veterans in firewalk studios and published by Sony in 2024. On paper it may seem like a success but behind the scenes with the studio had “toxic positivity” and a lack of focus testing on the audience they wanted to sell the game to. If they did any research on the existence of that audience. To be short they disregarded any criticism of the character designs or fired that person and would continue onward being told by higher ups that everything they are doing is correct and that they are making the next star wars. Another thing going against it was that the barrier to play the “Concord” is 40 dollars in a genre of free to play games.</p>
+<p>Focus testing, publishers and studio culture also play an important role in the development of a game. Otherwise you may end up with a game like Concord A 40 dollar hero shooter developed by industry veterans in Firewalk studios and published by Sony in 2024. On paper it may seem like a success but behind the scenes with the studio had “toxic positivity” and a lack of focus testing on the audience they wanted to sell the game to. If they did any research on the existence of that audience. To be short they disregarded any criticism of the character designs or fired that person and would continue onward being told by higher ups that everything they are doing is correct and that they are making the next star wars. Another thing going against it was that the barrier to play the “Concord” is 40 dollars in a genre of free to play games.</p>
 </section>
 <section id="limitations" class="level1">
 <h1>Limitations</h1>
-<p>The reason for using steam as my main source is because most websites that charts the sales of games on different platforms ended up being proprietary and a lot of the times there isn’t a real way to know actual sales figures for a game if the company hasn’t published them. Therefore my limitation will be on the steam platform which is a PC marketplace and doesn’t record the sales of games bought for a Console. Though a large chunk of games on steam are also on console we won’t be able to record those sales figures so they will be unknown.</p>
-<p>A list of some of the limitations that i have faced. - I was limited to the data sets and websites that I can find that didn’t cost an enterprise grade subscription. - I ended up having to rely upon steam since they are the only ones who have their data sets and api keys open sourced. You have to have a steam account to access the API keys though.</p>
+<p>The reason for using Steam as my main source is because most websites that charts the sales of games on different platforms ended up being proprietary and a lot of the times there isn’t a real way to know actual sales figures for a game if the company hasn’t published them. Therefore my limitation will be on the Steam platform which is a PC marketplace and doesn’t record the sales of games bought for a Console. Though a large chunk of games on Steam are also on console we won’t be able to record those sales figures so they will be unknown.</p>
+<p>A list of some of the limitations that i have faced. - I was limited to the data sets and websites that I can find that didn’t cost an enterprise grade subscription. - I ended up having to rely upon Steam since they are the only ones who have their data sets and api keys open sourced. You have to have a Steam account to access the API keys though. - The sample size is 100 so it doesn’t show a large list of review scores of the publisher classes and the overall copies sold between them.</p>
 <p>Another thing to note is that sales figures are included for games that are free to play which means that the barrier for entry is free and anyone could play. However a thing to consider is that most of the money made on these types of games come from Micro transactions. Think of it showing what is the most popular on this platform for players to play.</p>
 </section>
 <section id="ethics-and-privacy" class="level1">
 <h1>Ethics and Privacy</h1>
 <p>The data is public and only shows games and sales figures. There is no identifiers for an individuals data.</p>
-<p>From what I can gather the data that steam records and releases to the public is set to be publically available by the users themselves or is obfuscated and anonymized in the case for video game statistics like in this case so the privacy concerns aren’t an issue.</p>
-<p>Ethically if a publisher wants to publish a game on Steam I don’t think they can privatize their sales or reviews which allows players to see into how well a game is doing or if there are issues with the game. So the user can decide based on the reviews if the game is something that they want to buy. Other platforms have review systems and there are websites that show game reviews but I don’t think they are as informative as steams review system.</p>
-<p>Essentially a publisher or developer cannot hide reviews on steam or game sales from the api. However this also means that since it is publically available third parties can access this information from steam.</p>
+<p>From what I can gather the data that Steam records and releases to the public is set to be publically available by the users themselves or is obfuscated and anonymized without a way to identify users who play a game in the case for video game statistics. In this case so the privacy concerns aren’t an issue as the Steam customer will have to publish their own statistics that can be used to publically identify them explicitly.</p>
+<p>Ethically if a publisher wants to publish a game on Steam I don’t think they can privatize their sales or reviews which allows players to see into how well a game is doing or if there are issues with the game. So the user can decide based on the reviews if the game is something that they want to buy. Other platforms have review systems and there are websites that show game reviews but I don’t think they are as informative as Steams review system.</p>
+<p>Essentially a publisher or developer cannot hide reviews on Steam or game sales from the api. However this also means that since it is publically available third parties can access this information from Steam. Therefore when it comes to the fairness of reviews Steam can be difficult to manipulate since you need to use Steam accounts who have bought the game to be able to review it and so publishers cannot really manufacture and bot their review scores on Steam though it may be possible to do in a small scale.</p>
 </section>
 <section id="ai-disclosure" class="level1">
 <h1>AI Disclosure</h1>

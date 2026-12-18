@@ -16,13 +16,15 @@ execute:
 
 Who has the problem, what decision or need it involves, why it matters, and what you expect to find.
 
-The general probelm I want to solve in this report is that I have found that video Games have become increasingly unoptimized or some aren't selling all that well due to region or the platform. For a company to design a video game and find an audience they need to know what platforms are available and genres that are popular in different platforms and regions. 
+The general problem I want to solve in this report is that I have found that Video Games have become increasingly unoptimized or some aren't selling all that well due to region or the platform. For a company to design a video game and find an audience they need to know what platforms are available and genres that are popular in different platforms and geographical regions. Otherwise they may sell a game that has no audience or is not tested well enough to keep on being maintained.
 
-I found that in my experience I have played or tried to play games that requires "cutting edge" technology only for them to be barely capable of playing these games at least on PC. Usually consoles are optimized for the game however that isn't always going to be the case especially if the game is only released on PC.
+I found that in my experience I have played or tried to play games that requires "cutting edge" technology only for them to be barely capable of playing these games at least on PC. Usually consoles are optimized for the game however that isn't always going to be the case especially if the game is only released on PC. Generally I have also found that a few game series that I have been interested in end up being made to "appeal" to a broader audience and while looking for a larger audience isn't exactly bad per se, it can lead to it alienating or having no audience at all as everyone is disappointed with the game.
 
-Data source is Gamalytic with steam as its back end for api.
+Mostly though I will be focusing on the different publisher types and their sales / popularity on the Steam platform. Individual reviews can be looked at to determine if there are optimization or other issues with the game. While there is a genres variable I haven't found an effective way to comb through it.
 
-One singular row represents a game with its steam id, copies sold, genre and copies sold 
+Data source is Gamalytic with Steam as its back end for api.
+
+One singular row represents a game with its Steam id, genre and copies sold 
 
 ### Imported Libraries
 ```{r}
@@ -37,15 +39,15 @@ library(tidymodels)
 
 ```{r}
 #| eval: false
-data <- "https://api.gamalytic.com/steam-games/list?limit=100&release_status=released"
+data <- "https://api.gamalytic.com/Steam-games/list?limit=100&release_status=released"
 ```
 
 ### Data wrangling
 
 ```{r}
 local <- "data/list.json"
-file_steam <- read_json(local, simplifyVector = TRUE)
-df <- as.data.frame(file_steam)
+file_Steam <- read_json(local, simplifyVector = TRUE)
+df <- as.data.frame(file_Steam)
 ```
 
 ### Modifying the dataset
@@ -125,7 +127,7 @@ Description:
 
 General Box plot for games review scores and if they are AA or AAA developers.
 
-A noticeable difference is that the average review scores for AA games are higher on steam than they are for AAA publishers at around `r diff_score` of a difference in mean score. This is perhaps due to quality of the product which you would think is counter to how much money is pushed into AAA games. This could also be due to the genre of the games that AAA publishers and developers publish and push out being less popular on steam.
+A noticeable difference is that the average review scores for AA games are higher on Steam than they are for AAA publishers at around `r diff_score` of a difference in mean score. This is perhaps due to quality of the product which you would think is counter to how much money is pushed into AAA games. This could also be due to the genre of the games that AAA publishers and developers publish and push out being less popular on Steam.
 
 The lowest score for the two categories are: 
 AA games `r min_aa_score` vs  `r min_aaa_score` AAA games.
@@ -176,9 +178,9 @@ action_df |>
 
 A simple representation of a density plot. A flaw I have noticed with this plot is that we don't have a good representation of the distribution in sales figures for games that are AA or AAA publishers. To fix that let us apply the log function to the graph.
 
-The Top game on steam is called `r as.character(largest_selling_game$result.name)` and it's genres are `r as.character(largest_selling_game$result.genres)` and its publisher class is `r as.character(largest_selling_game$result.publisherClass)`.
+The Top game on Steam is called `r as.character(largest_selling_game$result.name)` and it's genres are `r as.character(largest_selling_game$result.genres)` and its publisher class is `r as.character(largest_selling_game$result.publisherClass)`.
 
-On this data set here since it is Counter Strike 2 which is a free to play game and is one of steams flagship games. Perhaps looking at what makes it work so well with players can help when modeling a multiplayer team shooter or a competitive online shooter game. 
+On this data set here since it is Counter Strike 2 which is a free to play game and is one of Steams flagship games. Perhaps looking at what makes it work so well with players can help when modeling a multiplayer team shooter or a competitive online shooter game. 
 
 ### Log density plot
 
@@ -189,7 +191,7 @@ This graph gives us a distribution clear view of the AAA class having a superior
 Let us filter for a sales figure that is much more smaller.
 
 
-### small df graph
+### Small df graph
 ```{r}
 small_df <- df |>
   filter(result.copiesSold < 100000000)
@@ -260,6 +262,17 @@ boot_data |>
 ```
 
 
+
+
+
+# AA vs AAA sales.
+
+This table summary shows the percentage of how many copies were sold. 
+I tried to get it to display under this header but it behaves strangely and will go to wherever the nearest graph code chunk is. 
+
+It gives us the sample size, the highest copies sold of the categories AA vs AAA publishers and how many AA and AAA publishers there are.
+
+
 ## Residual graph:
 
 Graphing out residuals to visualize what the residuals for sales and copies sold.
@@ -287,31 +300,26 @@ df_aug |>
        x = "Copies sold", y = "Residuals")
 ```
 
-
-
-# AA vs AAA sales.
-
-This table summary shows the percentage of how many copies were sold. 
-
 ```{r}
-#| label: Sale percentage AA VS. AAA
+#| label: Summary table
 # sapply(df, class)
 
 # test_df <- df |>
   
 
-df |>
+summary_table <- df |>
   select(result.copiesSold, result.publisherClass) |>
   tbl_summary()
-```
+summary_table
 
+```
 
 # Conclusion
 What I have found so far from this data set was limited in scope but gave a good idea of what the PC platform market looks like. If I were to combine my findings with the different platforms for Consoles I could perhaps get a more complete picture of the results but due to the nature of game companies it is next to impossible unless if the larger companies publish the sales of their games. Most often they want to obfuscate this so that their performance is unknown to investors and consumers. Therefore the next best thing would be to look at a variety of review scores from different websites and put that into a data set. 
 
-Steam is a useful platform to look at as it gives you a general consensus towards what kind of game players in that community gravitate towards. At least on the PC marketplace as a target audience. I find that steam can be useful compared to something like meta critic as you can sift through reviews and see the feedback that players will give a game regardless of who the publisher. For better or for worse publishers may not like it but steam is sort of a public square for gamers to give feedback. While there is such a thing as review bombing every platform that has a review system will have some amount of review bombing.
+Steam is a useful platform to look at as it gives you a general consensus towards what kind of game players in that community gravitate towards. At least on the PC marketplace as a target audience. I find that Steam can be useful compared to something like meta critic as you can sift through reviews and see the feedback that players will give a game regardless of who the publisher. For better or for worse publishers may not like it but Steam is sort of a public square for gamers to give feedback. While there is such a thing as review bombing every platform that has a review system will have some amount of review bombing.
 
-Otherwise I learned a lot about how to choose your topics and the challenges that come with it. In general I learned that next time if I do something like this I may want to choose a set of different topics and look into each one to find the least proprietary and costly choice as otherwise I may not have a good enough data set to work with. I think I was lucky with steam but still it is just a fragment in the gaming pie.
+Otherwise I learned a lot about how to choose your topics and the challenges that come with it. In general I learned that next time if I do something like this I may want to choose a set of different topics and look into each one to find the least proprietary and costly choice as otherwise I may not have a good enough data set to work with. I think I was lucky with Steam but still it is just a fragment in the gaming pie.
 
 # Recommendations
 
@@ -321,16 +329,16 @@ A lot of successful games on this list had an early access like CS2 and Apex Leg
 
 However while not from the data set one thing that I have noticed about the state of the games industry is that trend chasing leads to over saturation and so looking at the genres of the most popular game and copying them won't make a instant success as there would be too much competition. You would have to provide something that not only makes your game different but alone that won't be enough in an over saturated market. I.E games like "High Guard". A hero shooter with a large arena that is 3v3 ended up being shutdown after a month because it lacked beta testing from players during development to give it feedback.  
 
-Focus testing, publishers and studio culture also play an important role in the development of a game. Otherwise you may end up with a game like Concord A 40 dollar hero shooter developed by industry veterans in firewalk studios and published by Sony in 2024. On paper it may seem like a success but behind the scenes with the studio had "toxic positivity" and a lack of focus testing on the audience they wanted to sell the game to. If they did any research on the existence of that audience. To be short they disregarded any criticism of the character designs or fired that person and would continue onward being told by higher ups that everything they are doing is correct and that they are making the next star wars. Another thing going against it was that the barrier to play the "Concord" is 40 dollars in a genre of free to play games.
+Focus testing, publishers and studio culture also play an important role in the development of a game. Otherwise you may end up with a game like Concord A 40 dollar hero shooter developed by industry veterans in Firewalk studios and published by Sony in 2024. On paper it may seem like a success but behind the scenes with the studio had "toxic positivity" and a lack of focus testing on the audience they wanted to sell the game to. If they did any research on the existence of that audience. To be short they disregarded any criticism of the character designs or fired that person and would continue onward being told by higher ups that everything they are doing is correct and that they are making the next star wars. Another thing going against it was that the barrier to play the "Concord" is 40 dollars in a genre of free to play games.
 
 
 # Limitations
-The reason for using steam as my main source is because most websites that charts the sales of games on different platforms ended up being proprietary and a lot of the times there isn't a real way to know actual sales figures for a game if the company hasn't published them. Therefore my limitation will be on the steam platform which is a PC marketplace and doesn't record the sales of games bought for a Console. Though a large chunk of games on steam are also on console we won't be able to record those sales figures so they will be unknown.
+The reason for using Steam as my main source is because most websites that charts the sales of games on different platforms ended up being proprietary and a lot of the times there isn't a real way to know actual sales figures for a game if the company hasn't published them. Therefore my limitation will be on the Steam platform which is a PC marketplace and doesn't record the sales of games bought for a Console. Though a large chunk of games on Steam are also on console we won't be able to record those sales figures so they will be unknown.
 
 A list of some of the limitations that i have faced.
 - I was limited to the data sets and websites that I can find that didn’t cost an enterprise grade subscription.
-- I ended up having to rely upon steam since they are the only ones who have their data sets and api keys open sourced. You have to have a steam account to access the API keys though.
-
+- I ended up having to rely upon Steam since they are the only ones who have their data sets and api keys open sourced. You have to have a Steam account to access the API keys though.
+- The sample size is 100 so it doesn't show a large list of review scores of the publisher classes and the overall copies sold between them.
 
 Another thing to note is that sales figures are included for games that are free to play which means that the barrier for entry is free and anyone could play. However a thing to consider is that most of the money made on these types of games come from Micro transactions. Think of it showing what is the most popular on this platform for players to play.
 
@@ -338,11 +346,12 @@ Another thing to note is that sales figures are included for games that are free
 
 The data is public and only shows games and sales figures. There is no identifiers for an individuals data.
 
-From what I can gather the data that steam records and releases to the public is set to be publically available by the users themselves or is obfuscated and anonymized in the case for video game statistics like in this case so the privacy concerns aren't an issue.
+From what I can gather the data that Steam records and releases to the public is set to be publically available by the users themselves or is obfuscated and anonymized without a way to identify users who play a game in the case for video game statistics. In this case so the privacy concerns aren't an issue as the Steam customer will have to publish their own statistics that can be used to publically identify them explicitly.
 
-Ethically if a publisher wants to publish a game on Steam I don't think they can privatize their sales or reviews which allows players to see into how well a game is doing or if there are issues with the game. So the user can decide based on the reviews if the game is something that they want to buy. Other platforms have review systems and there are websites that show game reviews but I don't think they are as informative as steams review system.
+Ethically if a publisher wants to publish a game on Steam I don't think they can privatize their sales or reviews which allows players to see into how well a game is doing or if there are issues with the game. So the user can decide based on the reviews if the game is something that they want to buy. Other platforms have review systems and there are websites that show game reviews but I don't think they are as informative as Steams review system.
 
-Essentially a publisher or developer cannot hide reviews on steam or game sales from the api. However this also means that since it is publically available third parties can access this information from steam.
+Essentially a publisher or developer cannot hide reviews on Steam or game sales from the api. However this also means that since it is publically available third parties can access this information from Steam.
+Therefore when it comes to the fairness of reviews Steam can be difficult to manipulate since you need to use Steam accounts who have bought the game to be able to review it and so publishers cannot really manufacture and bot their review scores on Steam though it may be possible to do in a small scale. 
 
 # AI Disclosure
 
