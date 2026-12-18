@@ -2,12 +2,14 @@
 title: "Game sales analysis"
 author: "Robert Williams"
 date: today
-format: 
-  pdf: default
-  html: default
+format:
+  pdf:
+    echo: false
+  html:
+    echo: true
 execute:
   warning: false
-  message: false
+  message: fals
 ---
 
 ## Introduction
@@ -57,6 +59,18 @@ Creating modifications to the data set we can had a new variable by applying the
 
 For showing different variables I created different variables to show the mean, max and min scores for different categories for some of my descriptions.
 Then I calculated the difference for each one as otherwise I would get crazy results if I wanted to call the variable inside of some of my descriptions for my graphs.
+
+# Analysis Methods
+
+I approached this project in the context of how a analyst in a game company may look into the market and figure out the possible approaches for the next game. Not just what a game studio wants to make but the viability in the current market.
+For one I ended up unable to get a good sample size so to test out the model that I have created I would have to bootstrap it. I didn't quite finished creating a bootstrapped graph yet or confirmed the viability of one of the models I may end up using.
+
+I compared and contrasted the different publisher classes and the review scores and sales figures of the games that were published under them. Using geom_boxplot as my plot type we can get a good idea of the general ranges the review scores that publishers can earn.
+
+I made a density plot to showcase the distribution difference between the publishers and the high performers were AAA publishers. None of the AA publishers came close to the highest values in our 100 game sample size. 
+
+
+
 ```{r}
 df |>
   select(result.id, result.name, result.copiesSold) |>
@@ -162,7 +176,7 @@ action_df |>
 
 A simple representation of a density plot. A flaw I have noticed with this plot is that we don't have a good representation of the distribution in sales figures for games that are AA or AAA publishers. To fix that let us apply the log function to the graph.
 
-The Top game on steam is called `r largest_selling_game$result.name` and it's genres are `r largest_selling_game$result.genres` and its publisher class is `r largest_selling_game$result.publisherClass`.
+The Top game on steam is called `r as.character(largest_selling_game$result.name)` and it's genres are `r as.character(largest_selling_game$result.genres)` and its publisher class is `r as.character(largest_selling_game$result.publisherClass)`.
 
 On this data set here since it is Counter Strike 2 which is a free to play game and is one of steams flagship games. Perhaps looking at what makes it work so well with players can help when modeling a multiplayer team shooter or a competitive online shooter game. 
 
@@ -188,8 +202,8 @@ filt_max <- small_df |>
 
 Here is a graph looking at less than 10,000,000 copies being sold. This plot tells us that there is definitely a correlation in sales based on the publisher class making it a good predictor variable on how well a game may sell. However one thing to note is that the fast majority of AAA games still perform about the same as a AA game meaning that there have been plenty that sold less than 10,000,000 
 
-The game in question is called `r filt_max$result.name` 
-genre: `r filt_max$result.genres` class: `r filt_max$result.publisherClass`
+The game in question is called `r as.character(filt_max$result.name)` 
+genre: `r as.character(filt_max$result.genres)` class: `r as.character(filt_max$result.publisherClass)`
 
 
 ```{r}
